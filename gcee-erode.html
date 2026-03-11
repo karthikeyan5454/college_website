@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Government College of Engineering, Erode (Formerly IRTT)</title>
+<meta name="description" content="Premier Government Engineering College affiliated to Anna University, Chennai. Est. 1984."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+:root {
+  --primary: #0f4c81;
+  --primary-dark: #0a3360;
+  --accent: #f97316;
+  --accent-light: #fff7ed;
+  --light-bg: #f0f6ff;
+  --dark: #0a1628;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+  --success: #10b981;
+  --warning: #eab308;
+  --card-shadow: 0 4px 24px -4px rgba(15,76,129,0.12);
+  --card-shadow-hover: 0 16px 48px -8px rgba(15,76,129,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+h1,h2,h3,h4,h5 { font-family: 'Sora', sans-serif; line-height: 1.2; }
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ── Animations ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes shimmer {
+  0%   { background-position:-200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes floatY {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-10px); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0%   { transform:scale(.95); box-shadow:0 0 0 0 rgba(249,115,22,.5); }
+  70%  { transform:scale(1);   box-shadow:0 0 0 12px rgba(249,115,22,0); }
+  100% { transform:scale(.95); box-shadow:0 0 0 0 rgba(249,115,22,0); }
+}
+
+.fade-up   { animation: fadeUp  .55s ease both; }
+.fade-in   { animation: fadeIn  .4s  ease both; }
+.float-y   { animation: floatY  4s   ease-in-out infinite; }
+
+.stagger>*:nth-child(1){animation-delay:.04s}
+.stagger>*:nth-child(2){animation-delay:.11s}
+.stagger>*:nth-child(3){animation-delay:.18s}
+.stagger>*:nth-child(4){animation-delay:.25s}
+.stagger>*:nth-child(5){animation-delay:.32s}
+.stagger>*:nth-child(6){animation-delay:.39s}
+.stagger>*:nth-child(7){animation-delay:.46s}
+.stagger>*:nth-child(8){animation-delay:.53s}
+
+/* ── Shared Utilities ─── */
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+.section { padding: 80px 0; }
+
+.section-header { text-align:center; margin-bottom:56px; }
+.section-header .eyebrow {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 14px; border-radius:999px;
+  font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  background:var(--light-bg); color:var(--primary); border:1.5px solid #bfdbfe;
+  margin-bottom:12px;
+}
+.section-header h2 { font-size:clamp(28px,4vw,42px); font-weight:800; color:#0f172a; margin-bottom:12px; }
+.section-header p  { color:var(--muted); font-size:16px; max-width:540px; margin:0 auto; }
+.section-header .divider { width:52px; height:4px; background:var(--accent); border-radius:4px; margin:16px auto 0; }
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+  background-size: 200% auto;
+  animation: shimmer 3.5s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons ─── */
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 24px; border-radius:999px;
+  font-size:14px; font-weight:600; cursor:pointer; border:none;
+  transition: all .22s ease; font-family:'DM Sans',sans-serif;
+}
+.btn-primary {
+  background:linear-gradient(90deg,var(--primary),#1e6eb5);
+  color:#fff; box-shadow:0 4px 16px rgba(15,76,129,.3);
+}
+.btn-primary:hover { opacity:.9; transform:translateY(-2px); box-shadow:0 8px 24px rgba(15,76,129,.35); }
+.btn-outline {
+  background:transparent; color:var(--primary);
+  border:2px solid var(--primary);
+}
+.btn-outline:hover { background:var(--light-bg); transform:translateY(-2px); }
+.btn-accent {
+  background:linear-gradient(90deg,var(--accent),#ea6c0a);
+  color:#fff; box-shadow:0 4px 16px rgba(249,115,22,.3);
+}
+.btn-accent:hover { opacity:.9; transform:translateY(-2px); }
+
+/* ── Cards ─── */
+.card {
+  background:#fff; border:1.5px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  box-shadow:var(--card-shadow);
+  transition: transform .28s cubic-bezier(.22,.68,0,1.2), box-shadow .28s ease, border-color .2s ease;
+}
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow:var(--card-shadow-hover);
+  border-color:#93c5fd;
+}
+
+/* ── Pill badge ─── */
+.pill {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 12px; border-radius:999px;
+  font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+}
+
+/* ── Page transition ─── */
+.page-enter { animation: fadeUp .45s ease both; }
+
+/* ── Scrollbar ─── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#f1f5f9; }
+::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#94a3b8; }
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:999;transition:background .3s,box-shadow .3s;}
+.navbar.scrolled{background:rgba(255,255,255,.96);box-shadow:0 2px 24px rgba(15,76,129,.1);backdrop-filter:blur(12px);}
+.navbar.top{background:transparent;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.nav-logo .logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0f4c81,#1e6eb5);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(15,76,129,.3);}
+.logo-text{font-family:'Sora',sans-serif;font-weight:800;font-size:17px;}
+.logo-text span{color:#0f4c81;}
+.logo-sub{font-size:10px;color:#64748b;font-weight:500;letter-spacing:.04em;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;transition:background .18s,color .18s;border:none;background:transparent;color:#334155;}
+.nav-link:hover{background:#eff6ff;color:#0f4c81;}
+.nav-link.active{background:#eff6ff;color:#0f4c81;font-weight:700;}
+.nav-apply{margin-left:8px;padding:9px 20px;border-radius:999px;background:linear-gradient(90deg,#0f4c81,#1e6eb5);color:#fff;font-size:13px;font-weight:700;cursor:pointer;border:none;box-shadow:0 4px 14px rgba(15,76,129,.3);transition:opacity .2s,transform .2s;}
+.nav-apply:hover{opacity:.88;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2.5px;background:#0f4c81;border-radius:2px;transition:all .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.1);z-index:998;flex-direction:column;padding:16px 20px 24px;border-top:1px solid #e2e8f0;animation:fadeUp .25s ease;}
+.mobile-menu.open{display:flex;}
+.mobile-menu .nav-link{padding:13px 16px;border-radius:12px;font-size:15px;width:100%;text-align:left;}
+.mobile-menu .nav-apply{margin:12px 0 0;width:100%;text-align:center;padding:13px;}
+@media(max-width:768px){.nav-links,.nav-apply{display:none;}.hamburger{display:flex;}}
+
+/* FOOTER */
+.footer{background:var(--dark);color:#94a3b8;padding:60px 0 0;}
+.footer-grid{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:40px;}
+.footer-brand .logo-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.f-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0f4c81,#1e6eb5);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.f-name{font-family:'Sora',sans-serif;font-weight:800;font-size:16px;color:#fff;}
+.footer-brand p{font-size:13.5px;line-height:1.7;max-width:260px;}
+.footer-brand .socials{display:flex;gap:10px;margin-top:18px;}
+.footer-brand .socials a{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s;}
+.footer-brand .socials a:hover{background:rgba(255,255,255,.15);}
+.footer-col h4{font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li button{background:none;border:none;color:#94a3b8;font-size:13.5px;cursor:pointer;padding:0;text-align:left;transition:color .18s;}
+.footer-col ul li button:hover{color:#fff;}
+.fc-info{font-size:13.5px;display:flex;gap:8px;align-items:flex-start;}
+.fc-info em{color:#fff;font-style:normal;font-size:16px;flex-shrink:0;}
+.footer-bottom{max-width:1200px;margin:40px auto 0;padding:18px 24px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:8px;}
+.footer-bottom .accred{display:flex;gap:12px;flex-wrap:wrap;}
+.footer-bottom .accred span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;font-size:11px;color:#cbd5e1;}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:540px){.footer-grid{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;text-align:center;}}
+
+/* HOME */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(135deg,#0a1628 0%,#0f4c81 55%,#1a7fc1 100%);}
+.hero-bg-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;opacity:.12;}
+.hero-blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.18),transparent 70%);}
+.blob-1{width:600px;height:600px;top:-120px;right:-80px;animation:floatY 7s ease-in-out infinite;}
+.blob-2{width:400px;height:400px;bottom:-100px;left:5%;animation:floatY 9s ease-in-out infinite reverse;}
+.hero-inner{position:relative;max-width:1200px;margin:0 auto;padding:120px 24px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,.15);border:1.5px solid rgba(249,115,22,.35);color:#fdba74;padding:6px 16px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;animation:pulse-ring 2.5s infinite;}
+.hero-title{font-family:'Sora',sans-serif;font-size:clamp(32px,4.5vw,58px);font-weight:900;color:#fff;line-height:1.08;margin-bottom:20px;}
+.hero-title .hl{color:#f97316;}
+.hero-desc{color:#94a3b8;font-size:17px;line-height:1.7;margin-bottom:32px;max-width:480px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;backdrop-filter:blur(12px);animation:fadeIn .8s ease .2s both;}
+.hero-card img{width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:20px;}
+.hero-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.hero-stat-box{background:rgba(255,255,255,.08);border-radius:14px;padding:14px;text-align:center;}
+.hero-stat-box .num{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:#fff;}
+.hero-stat-box .lbl{font-size:11px;color:#94a3b8;margin-top:2px;}
+.stats-strip{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;}
+.stats-strip-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(6,1fr);}
+.stat-item{padding:28px 16px;text-align:center;border-right:1px solid #e2e8f0;transition:background .2s;}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover{background:#f8fafc;}
+.stat-item .s-icon{font-size:26px;margin-bottom:6px;}
+.stat-item .s-val{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:#0f4c81;}
+.stat-item .s-lbl{font-size:12px;color:#64748b;margin-top:3px;font-weight:500;}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.feat-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:28px 22px;transition:transform .28s cubic-bezier(.22,.68,0,1.2),box-shadow .28s ease,border-color .2s;}
+.feat-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(15,76,129,.14);border-color:#93c5fd;}
+.feat-icon{font-size:32px;margin-bottom:14px;}
+.feat-card h3{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:8px;}
+.feat-card p{font-size:13.5px;color:#64748b;line-height:1.65;}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.news-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;overflow:hidden;transition:transform .28s cubic-bezier(.22,.68,0,1.2),box-shadow .28s ease;}
+.news-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(15,76,129,.13);}
+.news-card img{width:100%;height:170px;object-fit:cover;transition:transform .5s ease;}
+.news-card:hover img{transform:scale(1.05);}
+.news-body{padding:18px;}
+.news-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f97316;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 10px;margin-bottom:8px;display:inline-block;}
+.news-card h4{font-size:14.5px;font-weight:700;color:#0f172a;line-height:1.4;margin-bottom:6px;}
+.news-date{font-size:12px;color:#94a3b8;}
+.cta-banner{background:linear-gradient(135deg,#0f4c81 0%,#1a7fc1 100%);border-radius:28px;padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06);}
+.cta-banner::after{content:'';position:absolute;right:60px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(249,115,22,.12);}
+.cta-banner h2{font-size:clamp(22px,3vw,32px);font-weight:800;color:#fff;margin-bottom:8px;}
+.cta-banner p{color:#bfdbfe;font-size:15px;max-width:420px;}
+.cta-btns{display:flex;gap:14px;flex-shrink:0;flex-wrap:wrap;position:relative;z-index:1;}
+.cta-btn-white{background:#fff;color:#0f4c81;font-weight:700;padding:12px 26px;border-radius:999px;border:none;cursor:pointer;font-size:14px;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+.cta-btn-white:hover{transform:translateY(-2px);}
+.cta-btn-outline-w{background:transparent;color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;border:2px solid rgba(255,255,255,.5);cursor:pointer;font-size:14px;transition:all .2s;}
+.cta-btn-outline-w:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr;padding-top:100px;}.hero-card{display:none;}.stats-strip-inner{grid-template-columns:repeat(3,1fr);}.features-grid{grid-template-columns:repeat(2,1fr);}.news-grid{grid-template-columns:repeat(2,1fr);}.cta-banner{flex-direction:column;text-align:center;padding:40px 28px;}}
+@media(max-width:600px){.stats-strip-inner{grid-template-columns:repeat(2,1fr);}.features-grid,.news-grid{grid-template-columns:1fr;}}
+
+/* ABOUT */
+.about-hero{background:linear-gradient(135deg,#0a1628,#0f4c81);padding:130px 0 70px;position:relative;overflow:hidden;}
+.about-hero::after{content:'';position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.15),transparent 70%);}
+.about-hero .inner{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.about-hero h1{font-size:clamp(30px,4.5vw,52px);font-weight:900;color:#fff;margin-bottom:14px;}
+.about-hero p{color:#94a3b8;font-size:16px;max-width:560px;line-height:1.7;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:#64748b;}
+.breadcrumb span{color:#f97316;cursor:pointer;font-weight:600;}
+.breadcrumb span:hover{text-decoration:underline;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{width:100%;border-radius:24px;box-shadow:0 20px 60px rgba(15,76,129,.2);}
+.about-img-badge{position:absolute;bottom:-18px;right:-18px;background:linear-gradient(135deg,#0f4c81,#1e6eb5);color:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 8px 32px rgba(15,76,129,.35);text-align:center;}
+.about-img-badge .big{font-family:'Sora',sans-serif;font-size:28px;font-weight:900;}
+.about-img-badge .sm{font-size:12px;opacity:.8;margin-top:2px;}
+.about-text h2{font-size:clamp(24px,3vw,36px);font-weight:800;color:#0f172a;margin-bottom:16px;}
+.about-text p{color:#475569;font-size:15px;line-height:1.75;margin-bottom:14px;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.val-item{display:flex;align-items:center;gap:10px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:14px;padding:12px 16px;}
+.val-item span{font-size:20px;}
+.val-item p{font-size:13.5px;font-weight:600;color:#0f4c81;margin:0;}
+.timeline{position:relative;padding:0 0 10px;max-width:760px;margin:0 auto;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#bfdbfe,#93c5fd,#bfdbfe);transform:translateX(-50%);}
+.tl-item{display:flex;gap:32px;margin-bottom:40px;align-items:flex-start;}
+.tl-item:nth-child(even){flex-direction:row-reverse;}
+.tl-item:nth-child(even) .tl-content{text-align:right;}
+.tl-side{flex:1;}
+.tl-dot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0f4c81,#1e6eb5);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 4px 14px rgba(15,76,129,.3);}
+.tl-content{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:16px 20px;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.tl-year{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:#f97316;margin-bottom:4px;}
+.tl-content h4{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;}
+.tl-content p{font-size:13px;color:#64748b;margin:0;line-height:1.6;}
+.leader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.leader-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;overflow:hidden;text-align:center;transition:transform .28s cubic-bezier(.22,.68,0,1.2),box-shadow .28s ease;}
+.leader-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(15,76,129,.14);}
+.leader-card img{width:100%;height:200px;object-fit:cover;object-position:top;transition:transform .5s;}
+.leader-card:hover img{transform:scale(1.05);}
+.leader-card .info{padding:16px;}
+.leader-card .info h4{font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:4px;}
+.leader-card .info p{font-size:12.5px;color:#f97316;font-weight:600;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;}.leader-grid{grid-template-columns:repeat(2,1fr);}.timeline::before{left:22px;}.tl-item,.tl-item:nth-child(even){flex-direction:row;}.tl-item:nth-child(even) .tl-content{text-align:left;}}
+@media(max-width:540px){.leader-grid{grid-template-columns:1fr 1fr;}.about-values{grid-template-columns:1fr;}}
+
+/* DEPARTMENTS */
+.dept-hero{background:linear-gradient(135deg,#0a1628,#0f4c81);padding:130px 0 70px;position:relative;overflow:hidden;}
+.dept-hero::after{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.15),transparent 70%);}
+.dept-hero .inner{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.dept-hero h1{font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#fff;margin-bottom:14px;}
+.dept-hero p{color:#94a3b8;font-size:16px;max-width:540px;line-height:1.7;}
+.dept-stats{background:#fff;border-bottom:1px solid #e2e8f0;display:flex;overflow-x:auto;}
+.dept-stats::-webkit-scrollbar{display:none;}
+.d-stat{flex:1;min-width:130px;padding:22px 16px;text-align:center;border-right:1px solid #e2e8f0;}
+.d-stat:last-child{border-right:none;}
+.d-stat .dv{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:#0f4c81;}
+.d-stat .dl{font-size:11.5px;color:#64748b;margin-top:3px;}
+.dept-tabs-bar{background:#fff;border-bottom:2px solid #e2e8f0;}
+.dept-tabs{display:flex;overflow-x:auto;max-width:1200px;margin:0 auto;padding:0 24px;}
+.dept-tabs::-webkit-scrollbar{display:none;}
+.dept-tab{padding:16px 22px;font-size:14px;font-weight:600;border:none;background:none;cursor:pointer;white-space:nowrap;color:#64748b;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .2s;}
+.dept-tab:hover{color:#0f4c81;}
+.dept-tab.dt-active{color:#f97316;border-bottom-color:#f97316;}
+.branch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.b-card{border:2px solid #e2e8f0;border-radius:20px;padding:22px;background:#fff;cursor:pointer;transition:transform .25s cubic-bezier(.22,.68,0,1.2),box-shadow .25s ease,border-color .2s;}
+.b-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(15,76,129,.13);}
+.b-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px;}
+.b-card h3{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:6px;}
+.b-card p{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:12px;}
+.b-meta{display:flex;align-items:center;justify-content:space-between;}
+.branch-detail{background:#fff;border:1.5px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 4px 24px rgba(15,76,129,.08);}
+.bd-header{padding:28px 32px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.bd-icon-big{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.bd-header h2{font-size:22px;font-weight:800;color:#0f172a;margin-bottom:4px;}
+.bd-header p{font-size:13px;color:#64748b;}
+.bd-body{display:grid;grid-template-columns:1.2fr 1fr;}
+.bd-left{padding:28px 32px;border-right:1px solid #e2e8f0;}
+.bd-right{padding:28px 32px;background:#f8fafc;}
+.bd-left h4,.bd-right h4{font-size:13px;font-weight:700;color:#0f172a;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px;}
+.bd-left p{font-size:14px;color:#475569;line-height:1.75;}
+.subject-list{display:flex;flex-direction:column;gap:8px;}
+.subject-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;padding:9px 14px;font-size:13px;color:#0f172a;font-weight:500;}
+.subject-pill::before{content:'📖';font-size:14px;}
+.bd-info-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.bd-info-box{background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;}
+.bd-info-box .label{font-size:11px;color:#94a3b8;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+.bd-info-box .value{font-size:14px;font-weight:700;color:#0f172a;margin-top:3px;}
+.branch-selector{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+.bs-btn{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;border:2px solid #e2e8f0;background:#fff;color:#475569;transition:all .2s;}
+.bs-btn:hover{border-color:#93c5fd;color:#0f4c81;}
+@media(max-width:900px){.branch-grid{grid-template-columns:repeat(2,1fr);}.bd-body{grid-template-columns:1fr;}.bd-left{border-right:none;border-bottom:1px solid #e2e8f0;}}
+@media(max-width:600px){.branch-grid{grid-template-columns:1fr;}}
+
+/* ADMISSIONS */
+.adm-hero{background:linear-gradient(135deg,#0a1628,#0f4c81);padding:130px 0 70px;position:relative;overflow:hidden;}
+.adm-hero::after{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.15),transparent 70%);}
+.adm-hero .inner{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.adm-hero h1{font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#fff;margin-bottom:14px;}
+.adm-hero p{color:#94a3b8;font-size:16px;max-width:520px;line-height:1.7;}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:44px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);height:2px;background:linear-gradient(90deg,#bfdbfe,#93c5fd);}
+.step-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;}
+.step-dot{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0f4c81,#1e6eb5);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;position:relative;z-index:1;box-shadow:0 4px 14px rgba(15,76,129,.3);}
+.step-item h4{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:6px;}
+.step-item p{font-size:13px;color:#64748b;line-height:1.6;}
+.course-table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(15,76,129,.08);border:1.5px solid #e2e8f0;}
+.course-table th{background:linear-gradient(90deg,#0f4c81,#1e6eb5);color:#fff;padding:14px 20px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:left;}
+.course-table td{padding:14px 20px;font-size:14px;color:#334155;border-bottom:1px solid #f1f5f9;}
+.course-table tr:last-child td{border-bottom:none;}
+.course-table tr:hover td{background:#f8fafc;}
+.course-table td:first-child{font-weight:600;color:#0f172a;}
+.fee-badge{background:#ecfdf5;color:#10b981;font-weight:700;font-size:13px;border-radius:8px;padding:3px 10px;}
+.seats-badge{background:#eff6ff;color:#0f4c81;font-weight:700;font-size:13px;border-radius:8px;padding:3px 10px;}
+.adm-form-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;}
+.adm-form{background:#fff;border:1.5px solid #e2e8f0;border-radius:24px;padding:36px;box-shadow:0 4px 24px rgba(15,76,129,.08);}
+.adm-form h3{font-size:20px;font-weight:800;color:#0f172a;margin-bottom:6px;}
+.adm-form-desc{font-size:14px;color:#64748b;margin-bottom:24px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.form-group label{font-size:12.5px;font-weight:700;color:#334155;letter-spacing:.03em;}
+.form-group input,.form-group select,.form-group textarea{padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:14px;font-family:'DM Sans',sans-serif;color:#0f172a;outline:none;transition:border-color .2s,box-shadow .2s;background:#fff;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.2);}
+.form-group textarea{resize:none;min-height:90px;}
+.submit-btn{width:100%;padding:13px;background:linear-gradient(90deg,#0f4c81,#1e6eb5);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .2s,transform .2s;box-shadow:0 4px 16px rgba(15,76,129,.3);}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px);}
+.adm-info{display:flex;flex-direction:column;gap:16px;}
+.info-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+.info-card h4{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.info-card ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.info-card ul li{font-size:13.5px;color:#475569;display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.info-card ul li::before{content:'✓';color:#10b981;font-weight:700;flex-shrink:0;}
+.success-box{text-align:center;padding:48px 24px;}
+.success-box .s-icon{font-size:64px;margin-bottom:16px;}
+.success-box h3{font-size:22px;font-weight:800;color:#0f172a;margin-bottom:8px;}
+.success-box p{color:#64748b;font-size:15px;}
+@media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,1fr);gap:24px;}.steps-grid::before{display:none;}.adm-form-wrap{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}}
+@media(max-width:600px){.steps-grid{grid-template-columns:1fr;}.course-table{font-size:12px;}.course-table th,.course-table td{padding:10px 12px;}}
+
+/* FACILITIES */
+.fac-hero{background:linear-gradient(135deg,#0a1628,#0f4c81);padding:130px 0 70px;position:relative;overflow:hidden;}
+.fac-hero::after{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.15),transparent 70%);}
+.fac-hero .inner{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.fac-hero h1{font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#fff;margin-bottom:14px;}
+.fac-hero p{color:#94a3b8;font-size:16px;max-width:540px;line-height:1.7;}
+.filter-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.filter-btn{padding:7px 18px;border-radius:999px;border:1.5px solid #e2e8f0;font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:#475569;transition:all .2s;}
+.filter-btn:hover{border-color:#93c5fd;color:#0f4c81;}
+.filter-btn.fb-active{background:#0f4c81;border-color:#0f4c81;color:#fff;}
+.fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.fac-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:22px;overflow:hidden;box-shadow:0 4px 20px rgba(15,76,129,.07);transition:transform .28s cubic-bezier(.22,.68,0,1.2),box-shadow .28s ease;}
+.fac-card:hover{transform:translateY(-6px);box-shadow:0 16px 44px rgba(15,76,129,.16);}
+.fac-img-wrap{height:196px;overflow:hidden;position:relative;}
+.fac-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.fac-card:hover img{transform:scale(1.07);}
+.fac-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,.45) 0%,transparent 55%);}
+.fac-tag-badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:3px 11px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.fac-body{padding:20px 22px;}
+.fac-title-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.fac-title-row span{font-size:20px;}
+.fac-body h3{font-size:15px;font-weight:700;color:#0f172a;}
+.fac-body p{font-size:13px;color:#64748b;line-height:1.65;margin-bottom:14px;}
+.fac-meta{display:flex;gap:10px;}
+.fac-meta-item{background:#f1f5f9;border-radius:8px;padding:5px 11px;font-size:11.5px;color:#475569;font-weight:600;}
+.campus-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.cs-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:24px;text-align:center;}
+.cs-card .cs-icon{font-size:32px;margin-bottom:10px;}
+.cs-card .cs-val{font-family:'Sora',sans-serif;font-size:26px;font-weight:900;color:#0f4c81;}
+.cs-card .cs-lbl{font-size:13px;color:#64748b;margin-top:4px;}
+@media(max-width:900px){.fac-grid{grid-template-columns:repeat(2,1fr);}.campus-stats{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:540px){.fac-grid{grid-template-columns:1fr;}}
+
+/* CONTACT */
+.con-hero{background:linear-gradient(135deg,#0a1628,#0f4c81);padding:130px 0 70px;position:relative;overflow:hidden;}
+.con-hero::after{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.15),transparent 70%);}
+.con-hero .inner{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.con-hero h1{font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#fff;margin-bottom:14px;}
+.con-hero p{color:#94a3b8;font-size:16px;max-width:500px;line-height:1.7;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:16px;}
+.ci-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.05);transition:transform .25s,box-shadow .25s;}
+.ci-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(15,76,129,.12);}
+.ci-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0f4c81,#1e6eb5);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ci-text h4{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:4px;}
+.ci-text p{font-size:13.5px;color:#64748b;line-height:1.6;}
+.map-embed{border-radius:20px;overflow:hidden;height:240px;background:#e2e8f0;margin-top:4px;display:flex;align-items:center;justify-content:center;border:1.5px solid #e2e8f0;font-size:14px;color:#64748b;flex-direction:column;gap:8px;}
+.con-form-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:24px;padding:36px;box-shadow:0 4px 24px rgba(15,76,129,.08);}
+.con-form-card h3{font-size:20px;font-weight:800;color:#0f172a;margin-bottom:6px;}
+.con-form-desc{font-size:14px;color:#64748b;margin-bottom:24px;}
+.dept-contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.dc-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.dc-card h4{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;}
+.dc-card p{font-size:13px;color:#64748b;}
+.dc-card a{font-size:13px;color:#0f4c81;font-weight:600;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}.dept-contacts{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:540px){.dept-contacts{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const NAV_LINKS=[
+  {path:'/',label:'Home'},
+  {path:'/about',label:'About Us',dropdown:[
+    {label:'Overview of the College',href:'https://www.gcee.ac.in/aboutus.php'},
+    {label:'Gallery',href:'https://www.gcee.ac.in/irttmedia.php'},
+    {label:'Fees Details',href:'https://www.gcee.ac.in/Fees/GCEEFees.jpeg'},
+  ]},
+  {path:'/academics',label:'Academics',dropdown:[
+    {group:'UG Courses'},
+    {label:'Civil Engineering',href:'https://www.gcee.ac.in/civil.php'},
+    {label:'Automobile Engineering',href:'https://www.gcee.ac.in/automobile.php'},
+    {label:'Mechanical Engineering',href:'https://www.gcee.ac.in/mech.php'},
+    {label:'Electrical & Electronics Engineering',href:'https://www.gcee.ac.in/eee.php'},
+    {label:'Electronics & Communication Engineering',href:'https://www.gcee.ac.in/ece.php'},
+    {label:'Computer Science & Engineering',href:'https://www.gcee.ac.in/cse.php'},
+    {label:'CSE (Data Science)',href:'https://www.gcee.ac.in/cse-ds.php'},
+    {label:'Information Technology',href:'https://www.gcee.ac.in/it.php'},
+    {group:'PG Courses'},
+    {label:'M.E. Computer Science & Engineering',href:'https://www.gcee.ac.in/mecse.php'},
+    {label:'M.E. Structural Engineering',href:'https://www.gcee.ac.in/mestruct.php'},
+    {group:'Science & Humanities'},
+    {label:'Department of Science & Humanities',href:'https://www.gcee.ac.in/science&humanities.php'},
+    {group:'Admission'},
+    {label:'UG Program',href:'https://www.gcee.ac.in/admissionug.php'},
+    {label:'PG Program',href:'https://www.gcee.ac.in/admissionpg.php'},
+  ]},
+  {path:'/facilities',label:'Facilities',dropdown:[
+    {group:'Campus Highlights'},
+    {label:'Library',href:'https://www.gcee.ac.in/library.php'},
+    {label:'Sports',href:'https://www.gcee.ac.in/sports.php'},
+    {label:'Auditorium',href:'https://www.gcee.ac.in/irttauditorium.php'},
+    {label:'Medical Facilities',href:'https://www.gcee.ac.in/medicalfacilities.php'},
+    {label:'Rules & Regulations',href:'https://www.gcee.ac.in/rules&regulations.php'},
+    {label:'Cafeteria',href:'https://www.gcee.ac.in/cafeteria.php'},
+    {label:'Transport Facilities',href:'https://www.gcee.ac.in/transport.php'},
+    {label:'Scholarships',href:'https://www.gcee.ac.in/scholorships.php'},
+    {group:'Student Life'},
+    {label:'Campus Event',href:'https://www.gcee.ac.in/campusevent.php'},
+    {label:'Student Club',href:'https://www.gcee.ac.in/clubs&events.php'},
+    {label:'NSS',href:'https://www.gcee.ac.in/nssteam.php'},
+    {label:'Top Performers',href:'https://www.gcee.ac.in/performers.php'},
+    {label:'Hostels',href:'https://www.gcee.ac.in/hostel.php'},
+  ]},
+  {path:'/placement',label:'Placement',dropdown:[
+    {label:'Placement Statistics',href:'https://www.gcee.ac.in/placementstatistics.php'},
+    {label:'Placement Trainings',href:'https://www.gcee.ac.in/placementtraining.php'},
+    {label:'Our Recruiters',href:'https://www.gcee.ac.in/placementrequiters.php'},
+    {label:'Placement Contact',href:'https://www.gcee.ac.in/placementcontact.php'},
+  ]},
+  {path:'/committees',label:'Committees',dropdown:[
+    {group:'Grievance Redressal Committee'},
+    {label:'Internal Complaints Committee',href:'https://www.gcee.ac.in/Committees/GCEE_ICC_2025.jpg'},
+    {label:'Grievance - Student',href:'https://docs.google.com/forms/d/e/1FAIpQLSdDpRdNni6GdU9FOWQVnoOKR5iy0iiq-i5euBM2RA8qj2bSCw/viewform'},
+    {label:'Grievance - Faculty',href:'https://docs.google.com/forms/d/e/1FAIpQLSehf0m4t6t4DKnexaU-UeelLAxieDJDqilY2nY6EI_9BFI38Q/viewform'},
+    {label:'Grievance - Other Staff',href:'https://docs.google.com/forms/d/e/1FAIpQLSfMzU2zSdpx27_RrIa-MrlccdYFMRzQRBwYfdULY7-ERX85nQ/viewform'},
+    {label:'Grievance - Parent',href:'https://docs.google.com/forms/d/e/1FAIpQLScpCKnoW9O8qupCV1iYJk8EA51dUJ6ojW3en8KE1R2gEwkr7w/viewform'},
+    {label:'Grievance - Alumni',href:'https://docs.google.com/forms/d/e/1FAIpQLSeOdsZKmXqY4E4AgOiHwbQ4Jg7WP6mVvu3vbB14TmTDZjHCpg/viewform'},
+    {group:'Anti Ragging'},
+    {label:'Anti Ragging Committee',href:'https://www.gcee.ac.in/Committees/Antiragging.pdf'},
+    {group:'Student Counselling'},
+    {label:'Student Counselling Committee',href:'https://www.gcee.ac.in/Committees/StudentCounsellingCommittee.pdf'},
+    {group:'Institution-Industry Cell'},
+    {label:'Institution-Industry Committee',href:'https://www.gcee.ac.in/Committees/IIC.pdf'},
+    {group:'Hostel Mess'},
+    {label:'Hostel and Mess Committee',href:'https://www.gcee.ac.in/Committees/HostelCommittee.pdf'},
+    {group:'Quality Assurance'},
+    {label:'Quality Assurance Committee',href:'https://www.gcee.ac.in/Committees/QAC.pdf'},
+    {group:'Research and Development'},
+    {label:'R&D Committee',href:'https://www.gcee.ac.in/Committees/R&D.pdf'},
+    {group:'SC/ST Students'},
+    {label:'SC/ST Students Committee',href:'https://www.gcee.ac.in/Committees/Sc&ST.pdf'},
+  ]},
+  {path:'/aicte',    label:'AICTE',     external:'https://www.gcee.ac.in/AICTE/AICTE_2025-26.PDF'},
+  {path:'/nirf',     label:'NIRF',      external:'https://www.gcee.ac.in/NIRF/NIRF2024.pdf'},
+  {path:'/examcell', label:'Exam Cell', external:'https://examgcee.blogspot.com/'},
+  {path:'/alumni',   label:'Alumni',    external:'https://www.gcee.ac.in/GCEE_Alumni_Donations.php'},
+  {path:'/contact',  label:'Contact Us'},
+];
+const HOME_STATS=[{icon:'🎓',val:'8+',label:'UG Programmes'},{icon:'👨‍🏫',val:'200+',label:'Expert Faculty'},{icon:'🏆',val:'40+ Yrs',label:'Of Excellence'},{icon:'🌍',val:'200',label:'Acre Campus'},{icon:'💼',val:'High',label:'Placement Record'},{icon:'🔬',val:'200+',label:'Faculty Members'}];
+const FEATURES=[{icon:'🏗️',title:'World-Class Infrastructure',desc:'45+ specialised labs, HPC computing cluster, maker spaces, and a 1,200-seat auditorium.'},{icon:'🤝',title:'Industry Partnerships',desc:'Deep tie-ups with 200+ companies for internships, live projects, and guaranteed placements.'},{icon:'🔬',title:'Research & Innovation',desc:'300+ active patents and an incubation cell that has spawned 40+ funded startups.'},{icon:'🌐',title:'Global Exposure',desc:'Exchange programmes and joint degrees with 50 universities across 30 countries.'}];
+const NEWS=[{tag:'Placement',date:'2025',title:'V. Krishnamoorthy placed at Sierra Support Centre Pvt. Ltd. with Rs. 38.5 Lakhs annual salary',img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=500&q=70'},{tag:'Placement',date:'2025',title:'R. Gowtham & C. Sahana Priya placed at Cadence Design Systems, Bangalore with Rs. 20.49 Lakhs',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=70'},{tag:'Event',date:'Jul 2025',title:'2000 Batch Silver Jubilee Meet & Applications invited for GCEE Startup TN Pre-Incubation Centre',img:'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=500&q=70'}];
+const TIMELINE=[{year:'1985',icon:'🏛️',title:'Founded',desc:'Established with 3 departments and 120 students.'},{year:'1995',icon:'🔬',title:'Research Wing Opens',desc:'State-of-the-art research centre inaugurated with government funding.'},{year:'2002',icon:'🌍',title:'Global Tie-ups',desc:'First MoU signed with MIT; international exchange programmes launched.'},{year:'2010',icon:'🏆',title:'NAAC A Grade',desc:'Achieved NAAC A grade; ranked among top 50 institutions.'},{year:'2018',icon:'🤖',title:'Innovation Lab',desc:'Rs.20 Cr state-of-the-art Robotics & AI lab inaugurated.'},{year:'2024',icon:'⭐',title:'NAAC A++ Awarded',desc:'Elevated to NAAC A++ — highest accreditation in India.'}];
+const LEADERSHIP=[{name:'Dr. Rajan Mehta',role:'Chancellor',img:'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=70'},{name:'Dr. Priya Subramaniam',role:'Vice-Chancellor',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=70'},{name:'Prof. Anil Sharma',role:'Dean, Engineering',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=70'},{name:'Dr. Kavita Nair',role:'Dean, Research & Dev.',img:'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=70'}];
+const BRANCHES=[{icon:'⚙️',color:'#f97316',bg:'#fff7ed',name:'Mechanical Engineering',seats:120,duration:'4 Years B.E.',desc:'Design, analyse, and manufacture mechanical systems, thermal devices, and precision manufacturing processes. Covers CAD/CAM, thermodynamics, fluid mechanics, and robotics.',subjects:['Engineering Mechanics','Thermodynamics','Fluid Mechanics','CAD/CAM','Manufacturing Technology','Robotics']},{icon:'💻',color:'#3b82f6',bg:'#eff6ff',name:'CS & Engineering',seats:180,duration:'4 Years B.E.',desc:'Software systems, AI, machine learning, cloud architecture, and full-stack product development. Covers algorithms, DBMS, networks, and advanced computing.',subjects:['Data Structures','DBMS','Computer Networks','AI & ML','Cloud Computing','Software Engineering']},{icon:'⚡',color:'#eab308',bg:'#fefce8',name:'Electrical Engineering',seats:120,duration:'4 Years B.E.',desc:'Power systems, embedded electronics, VLSI design, control theory, and renewable energy technologies.',subjects:['Circuit Theory','Power Systems','Control Engineering','VLSI Design','Signal Processing','Renewable Energy']},{icon:'🏗️',color:'#10b981',bg:'#ecfdf5',name:'Civil Engineering',seats:90,duration:'4 Years B.E.',desc:'Structural analysis, urban infrastructure, geotechnics, environmental engineering, and smart city planning.',subjects:['Structural Analysis','Geotechnics','Fluid Mechanics','Transportation Engg.','Environmental Engg.','Smart Cities']},{icon:'🧪',color:'#8b5cf6',bg:'#f5f3ff',name:'Chemical Engineering',seats:75,duration:'4 Years B.E.',desc:'Reaction engineering, process design, materials science, and sustainable biotech applications.',subjects:['Chemical Reaction Engg.','Mass Transfer','Process Design','Materials Science','Biotechnology','Safety Engg.']},{icon:'🤖',color:'#ec4899',bg:'#fdf2f8',name:'Robotics & Automation',seats:60,duration:'4 Years B.E.',desc:'Autonomous systems, smart manufacturing, AI-driven robotics, mechatronics, and digital twins.',subjects:['Robotics Kinematics','Embedded Systems','Machine Vision','IoT & Sensors','Automation','Digital Twins']}];
+const DEPT_STATS=[{icon:'📚',val:'8',label:'UG Programmes'},{icon:'🎓',val:'2',label:'PG Programmes'},{icon:'👨‍🏫',val:'200+',label:'Faculty Members'},{icon:'💼',val:'Top',label:'Placements'},{icon:'🏛️',val:'200',label:'Acre Campus'},{icon:'📅',val:'1984',label:'Established'}];
+const STEPS=[{icon:'📝',title:'TNEA Registration',desc:'Register on the Tamil Nadu Engineering Admissions (TNEA) portal and submit your Class 12 academic details.'},{icon:'📊',title:'Merit List',desc:'Admission is purely based on TNEA merit list from Class 12 PCM marks. No entrance exam required.'},{icon:'🤝',title:'Online Counselling',desc:'Attend TNEA online counselling, choose GCE Erode as preferred college and desired branch.'},{icon:'✅',title:'Reporting & Joining',desc:'Report to college with original documents, complete admission formalities and join the programme.'}];
+const COURSES=[{name:'Civil Engineering',fee:'Govt. Fees',seats:60,cut:'TNEA / PCM >= 60%'},{name:'Automobile Engineering',fee:'Govt. Fees',seats:60,cut:'TNEA / PCM >= 60%'},{name:'Mechanical Engineering',fee:'Govt. Fees',seats:120,cut:'TNEA / PCM >= 60%'},{name:'Electrical & Electronics Engg.',fee:'Govt. Fees',seats:60,cut:'TNEA / PCM >= 60%'},{name:'Electronics & Communication Engg.',fee:'Govt. Fees',seats:60,cut:'TNEA / PCM >= 60%'},{name:'Computer Science & Engineering',fee:'Govt. Fees',seats:120,cut:'TNEA / PCM >= 60%'},{name:'CSE (Data Science)',fee:'Govt. Fees',seats:60,cut:'TNEA / PCM >= 60%'},{name:'Information Technology',fee:'Govt. Fees',seats:60,cut:'TNEA / PCM >= 60%'}];
+const FAC_DATA=[{icon:'🔬',tag:'Research',title:'Advanced Research Labs',desc:'45 labs with electron microscopes, CNC machines, 3-D printers, and high-precision testing rigs.',img:'https://images.unsplash.com/photo-1532094349884-543559b8f9b4?auto=format&fit=crop&w=700&q=70',area:'22,000 sq ft',open:'24/7'},{icon:'🖥️',tag:'Computing',title:'HPC Computing Centre',desc:'500-node GPU cluster running 2.4 PetaFLOPS for AI research, CFD simulations, and big-data analytics.',img:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=70',area:'8,000 sq ft',open:'24/7'},{icon:'🏭',tag:'Maker',title:'Innovation & Maker Hub',desc:'10,000 sq ft open-access fabrication space with laser cutters, welding, PCB mills.',img:'https://images.unsplash.com/photo-1565688527104-8e96c17b5ae2?auto=format&fit=crop&w=700&q=70',area:'10,000 sq ft',open:'24/7'},{icon:'📚',tag:'Library',title:'Engineering Library',desc:'50,000+ volumes, IEEE & Elsevier full-text access, patent databases, and study zones.',img:'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=70',area:'15,000 sq ft',open:'6 AM–12 AM'},{icon:'🌱',tag:'Energy',title:'Sustainable Energy Lab',desc:'Solar arrays, wind-turbine rigs, hydrogen fuel cells, and a green building testbed.',img:'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=70',area:'5,000 sq ft',open:'8 AM–8 PM'},{icon:'🎓',tag:'Events',title:'Auditorium & Seminar Halls',desc:'1,200-seat auditorium + 8 seminar halls with 4K laser projection and hybrid conferencing.',img:'https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=700&q=70',area:'18,000 sq ft',open:'8 AM–10 PM'},{icon:'🏃',tag:'Sports',title:'Sports Complex',desc:'Olympic pool, FIFA football ground, indoor courts, and fully-equipped gymnasium.',img:'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=700&q=70',area:'40,000 sq ft',open:'5 AM–10 PM'},{icon:'🍽️',tag:'Dining',title:'Food Court & Canteen',desc:'Multi-cuisine food court serving 3,000+ students daily. FSSAI-certified kitchens.',img:'https://images.unsplash.com/photo-1567521464027-f127ff144326?auto=format&fit=crop&w=700&q=70',area:'6,000 sq ft',open:'7 AM–9 PM'},{icon:'🏠',tag:'Hostel',title:'Student Residences',desc:'2,500-bed hostel with AC rooms, Wi-Fi, study rooms, laundry, and 24/7 security.',img:'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=700&q=70',area:'1.2 Lakh sq ft',open:'Always'}];
+const FAC_TAGS=['All','Library','Sports','Events','Medical','Dining','Transport','Hostel','Scholarship'];
+
+function Navbar({currentPage,navigate}){
+  const [scrolled,setScrolled]=useState(false);
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [openDD,setOpenDD]=useState(null);
+  useEffect(()=>{
+    const fn=()=>setScrolled(window.scrollY>18);
+    window.addEventListener('scroll',fn);
+    return()=>window.removeEventListener('scroll',fn);
+  },[]);
+  const go=p=>{navigate(p);setMenuOpen(false);setOpenDD(null);window.scrollTo(0,0);};
+  const goExt=url=>{window.open(url,'_blank');setMenuOpen(false);setOpenDD(null);};
+  return(<>
+    <style>{`
+      .nav-dd-wrap{position:relative;display:inline-block;}
+      .nav-dropdown{
+        display:none;position:absolute;top:calc(100% + 4px);left:0;
+        min-width:260px;max-width:310px;background:#fff;border-radius:14px;
+        box-shadow:0 20px 60px rgba(15,76,129,.2);border:1.5px solid #e2e8f0;
+        z-index:3000;padding:6px 0;animation:fadeUp .18s ease;
+        max-height:78vh;overflow-y:auto;
+      }
+      .nav-dropdown::-webkit-scrollbar{width:4px;}
+      .nav-dropdown::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:2px;}
+      .nav-dd-wrap:hover .nav-dropdown{display:block;}
+      .nav-dd-right .nav-dropdown{left:auto;right:0;}
+      .dd-item{
+        display:block;padding:8px 18px;font-size:13px;color:#334155;
+        cursor:pointer;font-weight:500;line-height:1.45;text-decoration:none;
+        transition:background .13s,color .13s;
+      }
+      .dd-item:hover{background:#eff6ff;color:#0f4c81;}
+      .dd-item::before{content:"» ";color:#f97316;font-weight:700;}
+      .dd-group{
+        padding:6px 18px 3px;font-size:10px;font-weight:800;color:#94a3b8;
+        letter-spacing:.08em;text-transform:uppercase;
+        background:#f8fafc;border-top:1px solid #f1f5f9;
+        border-bottom:1px solid #f1f5f9;margin:3px 0 2px;
+      }
+      .dd-group:first-child{border-top:none;margin-top:0;}
+      .has-dd::after{content:" ▾";font-size:9px;opacity:.55;margin-left:2px;}
+      .ext-lnk::after{content:" ↗";font-size:9px;opacity:.6;margin-left:2px;}
+      .mob-dd-trigger{
+        display:flex;align-items:center;justify-content:space-between;
+        width:100%;padding:13px 16px;border-radius:12px;font-size:14.5px;
+        background:none;border:none;cursor:pointer;color:#334155;font-weight:500;
+        font-family:'DM Sans',sans-serif;transition:background .15s,color .15s;
+      }
+      .mob-dd-trigger:hover,.mob-dd-trigger.mob-active{background:#eff6ff;color:#0f4c81;font-weight:700;}
+      .mob-dd-caret{font-size:11px;transition:transform .2s;display:inline-block;}
+      .mob-dd-panel{
+        display:flex;flex-direction:column;background:#f8fafc;
+        border-radius:10px;margin:2px 0 4px 12px;overflow:hidden;
+        border:1px solid #e2e8f0;
+      }
+      .mob-dd-group{
+        padding:6px 16px;font-size:10px;font-weight:800;color:#94a3b8;
+        letter-spacing:.07em;text-transform:uppercase;background:#f1f5f9;
+        border-bottom:1px solid #e2e8f0;
+      }
+      .mob-dd-item{
+        padding:10px 16px;font-size:13px;color:#475569;
+        border-bottom:1px solid #edf2f7;text-decoration:none;display:block;
+        transition:background .13s,color .13s;
+      }
+      .mob-dd-item:last-child{border-bottom:none;}
+      .mob-dd-item:hover{background:#eff6ff;color:#0f4c81;}
+      .mob-dd-item::before{content:"» ";color:#f97316;font-weight:700;}
+    `}</style>
+
+    <nav className={`navbar ${scrolled?'scrolled':'top'}`}>
+      <div className="nav-inner">
+        <div className="nav-logo" onClick={()=>go('/')}>
+          <div className="logo-icon">🎓</div>
+          <div>
+            <div className="logo-text"><span>GCE</span> Erode</div>
+            <div className="logo-sub">Govt. College of Engineering (Formerly IRTT)</div>
+          </div>
+        </div>
+
+        <div className="nav-links">
+          {NAV_LINKS.map((l,idx)=>{
+            if(l.external) return(
+              <button key={l.path} className="nav-link ext-lnk"
+                onClick={()=>goExt(l.external)}>{l.label}</button>
+            );
+            if(l.dropdown){
+              const isRight=idx>=NAV_LINKS.length-5;
+              return(
+                <div key={l.path} className={`nav-dd-wrap${isRight?' nav-dd-right':''}`}>
+                  <button className={`nav-link has-dd${currentPage===l.path?' active':''}`}
+                    onClick={()=>go(l.path)}>{l.label}</button>
+                  <div className="nav-dropdown">
+                    {l.dropdown.map((item,i)=>
+                      item.group
+                        ?<div key={i} className="dd-group">{item.group}</div>
+                        :<a key={i} className="dd-item" href={item.href}
+                            target="_blank" rel="noopener noreferrer">{item.label}</a>
+                    )}
+                  </div>
+                </div>
+              );
+            }
+            return(
+              <button key={l.path}
+                className={`nav-link${currentPage===l.path?' active':''}`}
+                onClick={()=>go(l.path)}>{l.label}</button>
+            );
+          })}
+        </div>
+
+        <button className={`hamburger${menuOpen?' open':''}`}
+          onClick={()=>setMenuOpen(!menuOpen)} aria-label="menu">
+          <span/><span/><span/>
+        </button>
+      </div>
+    </nav>
+
+    <div className={`mobile-menu${menuOpen?' open':''}`}
+      style={{maxHeight:'85vh',overflowY:'auto'}}>
+      {NAV_LINKS.map((l,idx)=>{
+        if(l.external) return(
+          <button key={l.path} className="nav-link"
+            style={{textAlign:'left'}}
+            onClick={()=>{goExt(l.external);setMenuOpen(false);}}>
+            {l.label} ↗
+          </button>
+        );
+        if(l.dropdown) return(
+          <div key={l.path} style={{width:'100%'}}>
+            <button className={`mob-dd-trigger${currentPage===l.path?' mob-active':''}`}
+              onClick={()=>setOpenDD(openDD===idx?null:idx)}>
+              <span>{l.label}</span>
+              <span className="mob-dd-caret"
+                style={{transform:openDD===idx?'rotate(180deg)':'none'}}>▼</span>
+            </button>
+            {openDD===idx&&(
+              <div className="mob-dd-panel">
+                {l.dropdown.map((item,i)=>
+                  item.group
+                    ?<div key={i} className="mob-dd-group">{item.group}</div>
+                    :<a key={i} className="mob-dd-item" href={item.href}
+                        target="_blank" rel="noopener noreferrer"
+                        onClick={()=>setMenuOpen(false)}>{item.label}</a>
+                )}
+              </div>
+            )}
+          </div>
+        );
+        return(
+          <button key={l.path}
+            className={`nav-link${currentPage===l.path?' active':''}`}
+            onClick={()=>go(l.path)}>{l.label}</button>
+        );
+      })}
+    </div>
+  </>);
+}
+function Footer({navigate}){
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  return(<footer className="footer">
+    <div className="footer-grid">
+      <div className="footer-brand">
+        <div className="logo-row"><div className="f-icon">🎓</div><div className="f-name">GCE Erode (Formerly IRTT)</div></div>
+        <p>Government College of Engineering, Erode — affiliated to Anna University. 200-acre green campus, Erode district. Estd. 1984.</p>
+        <div className="socials">{['📘','🐦','💼','📸','▶️'].map((s,i)=><a key={i} href="#">{s}</a>)}</div>
+      </div>
+      <div className="footer-col"><h4>Quick Links</h4><ul>{[['Home','/'],['About Us','/about'],['Academics','/academics'],['Facilities','/facilities'],['Placement','/placement'],['Contact Us','/contact']].map(([l,p])=><li key={p}><button onClick={()=>go(p)}>{l}</button></li>)}</ul></div>
+      <div className="footer-col"><h4>Departments</h4><ul>{['Civil Engineering','Automobile Engg.','Mechanical Engg.','Electrical & Electronics','Electronics & Comm.','CS & Engineering'].map(d=><li key={d}><button onClick={()=>go('/departments')}>{d}</button></li>)}</ul></div>
+      <div className="footer-col"><h4>Contact Us</h4><ul>
+        <li><span className="fc-info"><em>📍</em>Chithode, Erode – 638 316</span></li>
+        <li><span className="fc-info"><em>📞</em>+91 98765 43210</span></li>
+        <li><span className="fc-info"><em>✉️</em>info@apexinstitute.edu</span></li>
+        <li><span className="fc-info"><em>🕘</em>Mon–Sat, 9 AM – 5 PM</span></li>
+      </ul></div>
+    </div>
+    <div className="footer-bottom">
+      <span>© 2025 Apex Institute of Engineering &amp; Technology. All rights reserved.</span>
+      <div className="accred">{['NAAC A++','NBA','ISO 9001','NIRF Top 50'].map(b=><span key={b}>{b}</span>)}</div>
+    </div>
+  </footer>);
+}
+
+function Home({navigate}){
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  return(<>
+    <section className="hero">
+      <div className="hero-bg-img"/><div className="hero-blobs"><div className="blob blob-1"/><div className="blob blob-2"/></div>
+      <div className="hero-inner">
+        <div className="fade-up">
+          <div className="hero-badge">🏛️ Government College of Engineering, Erode</div>
+          <h1 className="hero-title">Welcome to<br/><span className="hl">GCE Erode</span><br/>(Formerly IRTT)</h1>
+          <p className="hero-desc">Premier Government Engineering College affiliated to Anna University, Chennai. 200-acre campus in Erode district. Estd. 1984.</p>
+          <div className="hero-btns">
+            <button className="btn btn-accent" onClick={()=>go('/admissions')}>Apply Now 2025–26 →</button>
+            <button className="btn btn-outline" style={{color:'#fff',borderColor:'rgba(255,255,255,.5)'}} onClick={()=>go('/departments')}>Explore Academics</button>
+          </div>
+        </div>
+        <div className="hero-card">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=70" alt="Campus"/>
+          <div className="hero-card-stats">{[['8','UG Depts'],['2','PG Depts'],['200+','Faculty'],['1984','Est.']].map(([v,l])=><div key={l} className="hero-stat-box"><div className="num">{v}</div><div className="lbl">{l}</div></div>)}</div>
+        </div>
+      </div>
+    </section>
+    <div className="stats-strip"><div className="stats-strip-inner stagger">{HOME_STATS.map((s,i)=><div key={i} className="stat-item fade-up"><div className="s-icon">{s.icon}</div><div className="s-val">{s.val}</div><div className="s-lbl">{s.label}</div></div>)}</div></div>
+    <section className="section" style={{background:'#f8fafc'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">✨ Why Choose Us</div><h2>Built for <span className="gradient-text">Brilliance</span></h2><p>From cutting-edge labs to global placements — everything you need to excel.</p><div className="divider"/></div>
+      <div className="features-grid stagger">{FEATURES.map((f,i)=><div key={i} className="feat-card fade-up"><div className="feat-icon">{f.icon}</div><h3>{f.title}</h3><p>{f.desc}</p></div>)}</div>
+    </div></section>
+    <section className="section" style={{background:'#fff'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">📰 Latest News</div><h2>Campus <span className="gradient-text">Highlights</span></h2><p>Stay updated with achievements, research breakthroughs, and campus events.</p><div className="divider"/></div>
+      <div className="news-grid stagger">{NEWS.map((n,i)=><div key={i} className="news-card fade-up"><div style={{overflow:'hidden'}}><img src={n.img} alt={n.title}/></div><div className="news-body"><div className="news-tag">{n.tag}</div><h4>{n.title}</h4><p className="news-date">📅 {n.date}</p></div></div>)}</div>
+    </div></section>
+    <section className="section" style={{background:'#f0f6ff'}}><div className="container"><div className="cta-banner fade-up">
+      <div><h2>Ready to Join GCE Erode?</h2><p>Admissions through TNEA. Government engineering college with affordable fees and excellent placement record.</p></div>
+      <div className="cta-btns"><button className="cta-btn-white" onClick={()=>go('/admissions')}>Apply Now</button><button className="cta-btn-outline-w" onClick={()=>go('/contact')}>Talk to Advisor</button></div>
+    </div></div></section>
+  </>);
+}
+
+function About({navigate}){
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  return(<>
+    <div className="about-hero"><div className="inner fade-up">
+      <div className="breadcrumb"><span onClick={()=>go('/')}>Home</span> › About Us</div>
+      <h1>About<br/><span style={{color:'#f97316'}}>GCE Erode</span></h1>
+      <p>Established in 1984 as IRTT under Tamil Nadu State Transport Corporation. Transferred to DoTE in 2021 and renamed Government College of Engineering, Erode.</p>
+    </div></div>
+    <section className="section" style={{background:'#fff'}}><div className="container"><div className="about-grid">
+      <div className="about-img-wrap fade-up"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=70" alt="Campus"/><div className="about-img-badge"><div className="big">A++</div><div className="sm">NAAC Grade</div></div></div>
+      <div className="about-text fade-up">
+        <div className="eyebrow" style={{display:'inline-flex',alignItems:'center',gap:6,padding:'4px 14px',borderRadius:999,fontSize:11,fontWeight:700,letterSpacing:'.06em',textTransform:'uppercase',background:'#eff6ff',color:'#0f4c81',border:'1.5px solid #bfdbfe',marginBottom:12}}>🎯 Our Mission</div>
+        <h2>Empowering Minds,<br/>Serving Tamil Nadu</h2>
+        <p>Apex Institute was founded to create engineers who solve real-world problems. Our curriculum blends theoretical rigour with practical application.</p>
+        <p>We believe every student deserves access to world-class facilities, mentorship from industry experts, and global exposure.</p>
+        <div className="about-values">{[['🎯','Excellence First'],['🤝','Industry Connect'],['🌱','Lifelong Learning'],['💡','Innovation Culture']].map(([icon,label])=><div key={label} className="val-item"><span>{icon}</span><p>{label}</p></div>)}</div>
+      </div>
+    </div></div></section>
+    <section className="section" style={{background:'#f8fafc'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">📅 Our Journey</div><h2>Milestones &amp; <span className="gradient-text">Legacy</span></h2><p>Four decades of growth, achievements, and transformation.</p><div className="divider"/></div>
+      <div className="timeline">{TIMELINE.map((t,i)=><div key={i} className="tl-item fade-up"><div className="tl-side">{i%2===0?<div className="tl-content"><div className="tl-year">{t.year}</div><h4>{t.title}</h4><p>{t.desc}</p></div>:<div/>}</div><div className="tl-dot">{t.icon}</div><div className="tl-side">{i%2===1?<div className="tl-content"><div className="tl-year">{t.year}</div><h4>{t.title}</h4><p>{t.desc}</p></div>:<div/>}</div></div>)}</div>
+    </div></section>
+    <section className="section" style={{background:'#fff'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">👥 Our Leaders</div><h2>Visionary <span className="gradient-text">Leadership</span></h2><p>Guided by experienced academics and industry veterans.</p><div className="divider"/></div>
+      <div className="leader-grid stagger">{LEADERSHIP.map((l,i)=><div key={i} className="leader-card fade-up"><div style={{overflow:'hidden'}}><img src={l.img} alt={l.name}/></div><div className="info"><h4>{l.name}</h4><p>{l.role}</p></div></div>)}</div>
+    </div></section>
+  </>);
+}
+
+function Departments({navigate}){
+  const [activeTab,setActiveTab]=useState('branches');
+  const [activeBranch,setActiveBranch]=useState(0);
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  const b=BRANCHES[activeBranch];
+  return(<>
+    <div className="dept-hero"><div className="inner fade-up">
+      <div className="breadcrumb"><span onClick={()=>go('/')}>Home</span> › Departments</div>
+      <h1>Academic <span style={{color:'#f97316'}}>Programmes</span></h1>
+      <p>8 UG + 2 PG programmes and Dept. of Science & Humanities — all affiliated to Anna University, Chennai.</p>
+    </div></div>
+    <div className="dept-stats">{DEPT_STATS.map((s,i)=><div key={i} className="d-stat"><div style={{fontSize:22,marginBottom:4}}>{s.icon}</div><div className="dv">{s.val}</div><div className="dl">{s.label}</div></div>)}</div>
+    <div className="dept-tabs-bar"><div className="dept-tabs">{[['branches','🔧 Branches'],['explorer','🔍 Branch Explorer'],['overview','📋 Overview']].map(([id,label])=><button key={id} className={`dept-tab ${activeTab===id?'dt-active':''}`} onClick={()=>setActiveTab(id)}>{label}</button>)}</div></div>
+    <section className="section" style={{background:'#f8fafc'}}><div className="container">
+      {activeTab==='branches'&&<div className="fade-up"><div className="branch-grid stagger">{BRANCHES.map((br,i)=><div key={i} className="b-card fade-up" style={{borderColor:activeBranch===i?br.color:'#e2e8f0'}} onClick={()=>{setActiveBranch(i);setActiveTab('explorer');}}><div className="b-icon" style={{background:br.bg}}>{br.icon}</div><h3>{br.name}</h3><p>{br.desc.substring(0,90)}…</p><div className="b-meta"><span style={{background:br.bg,color:br.color,borderRadius:999,padding:'3px 11px',fontSize:11,fontWeight:700,textTransform:'uppercase'}}>🎓 {br.seats} Seats</span><span style={{fontSize:12,fontWeight:600,color:br.color}}>Explore →</span></div></div>)}</div></div>}
+      {activeTab==='explorer'&&<div className="fade-up">
+        <div className="branch-selector">{BRANCHES.map((br,i)=><button key={i} className="bs-btn" style={activeBranch===i?{background:br.color,borderColor:br.color,color:'#fff'}:{}} onClick={()=>setActiveBranch(i)}><span>{br.icon}</span>{br.name.split(' ')[0]}</button>)}</div>
+        <div className="branch-detail">
+          <div className="bd-header"><div className="bd-icon-big" style={{background:b.bg}}>{b.icon}</div><div><h2>{b.name}</h2><p>{b.duration} · {b.seats} Seats · AICTE Approved</p></div><button className="btn btn-accent" style={{marginLeft:'auto'}} onClick={()=>go('/admissions')}>Apply Now →</button></div>
+          <div className="bd-body">
+            <div className="bd-left"><h4>About the Programme</h4><p>{b.desc}</p><div className="bd-info-row"><div className="bd-info-box"><div className="label">Duration</div><div className="value">{b.duration}</div></div><div className="bd-info-box"><div className="label">Intake</div><div className="value">{b.seats} Seats</div></div><div className="bd-info-box"><div className="label">Approval</div><div className="value">AICTE / UGC</div></div><div className="bd-info-box"><div className="label">Placement</div><div className="value" style={{color:'#10b981'}}>98% ✓</div></div></div></div>
+            <div className="bd-right"><h4>Core Subjects</h4><div className="subject-list">{b.subjects.map((s,i)=><div key={i} className="subject-pill">{s}</div>)}</div></div>
+          </div>
+        </div>
+      </div>}
+      {activeTab==='overview'&&<div className="fade-up">
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:40,alignItems:'center',marginBottom:48}}>
+          <div><div className="eyebrow" style={{display:'inline-flex',alignItems:'center',gap:6,padding:'4px 14px',borderRadius:999,fontSize:11,fontWeight:700,letterSpacing:'.06em',textTransform:'uppercase',background:'#eff6ff',color:'#0f4c81',border:'1.5px solid #bfdbfe',marginBottom:12}}>🏛️ School Overview</div>
+            <h2 style={{fontSize:'clamp(22px,3vw,32px)',fontWeight:800,color:'#0f172a',marginBottom:14}}>A Legacy of Technical Excellence</h2>
+            <p style={{color:'#475569',fontSize:15,lineHeight:1.75,marginBottom:12}}>Our School of Engineering, established in 1985, has grown from a single department to a full-spectrum institution across 6 disciplines.</p>
+            <p style={{color:'#475569',fontSize:15,lineHeight:1.75}}>With NAAC A++ accreditation, NBA approval, and NIRF Top 50 ranking, we are one of India's most trusted engineering schools.</p></div>
+          <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=70" alt="Engineering" style={{borderRadius:20,boxShadow:'0 16px 48px rgba(15,76,129,.18)'}}/>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:16}}>{[['🏆','NAAC A++','Highest Accreditation'],['✅','NBA Approved','All 6 Branches'],['🌍','50+ Tie-ups','Global Universities'],['💼','98% Placed','Every Batch']].map(([icon,h,s],i)=><div key={i} style={{background:'#fff',border:'1.5px solid #e2e8f0',borderRadius:18,padding:'22px 18px',textAlign:'center'}}><div style={{fontSize:28,marginBottom:8}}>{icon}</div><div style={{fontFamily:'Sora,sans-serif',fontWeight:800,fontSize:16,color:'#0f172a',marginBottom:4}}>{h}</div><div style={{fontSize:12,color:'#64748b'}}>{s}</div></div>)}</div>
+      </div>}
+    </div></section>
+  </>);
+}
+
+function Admissions({navigate}){
+  const [form,setForm]=useState({name:'',email:'',phone:'',course:'',message:''});
+  const [submitted,setSubmitted]=useState(false);
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  const ch=e=>setForm({...form,[e.target.name]:e.target.value});
+  return(<>
+    <div className="adm-hero"><div className="inner fade-up">
+      <div className="breadcrumb"><span onClick={()=>go('/')}>Home</span> › Admissions</div>
+      <h1>Admissions <span style={{color:'#f97316'}}>2025–26</span></h1>
+      <p>Admissions through TNEA – Tamil Nadu Engineering Admissions portal. Government institution with affordable fees.</p>
+      <div style={{display:'flex',gap:12,marginTop:24,flexWrap:'wrap'}}>
+        <span style={{background:'rgba(249,115,22,.15)',border:'1px solid rgba(249,115,22,.35)',color:'#fdba74',padding:'6px 16px',borderRadius:999,fontSize:12,fontWeight:700,letterSpacing:'.04em',textTransform:'uppercase'}}>📅 Last Date: April 30, 2025</span>
+        <span style={{background:'rgba(16,185,129,.15)',border:'1px solid rgba(16,185,129,.35)',color:'#6ee7b7',padding:'6px 16px',borderRadius:999,fontSize:12,fontWeight:700,letterSpacing:'.04em',textTransform:'uppercase'}}>✅ Scholarships Available</span>
+      </div>
+    </div></div>
+    <section className="section" style={{background:'#fff'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">📋 Process</div><h2>How to <span className="gradient-text">Apply</span></h2><p>Simple 4-step process to secure your seat.</p><div className="divider"/></div>
+      <div className="steps-grid stagger">{STEPS.map((s,i)=><div key={i} className="step-item fade-up"><div className="step-dot">{s.icon}</div><h4>{s.title}</h4><p>{s.desc}</p></div>)}</div>
+    </div></section>
+    <section className="section" style={{background:'#f8fafc'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">💰 Fees &amp; Seats</div><h2>Courses &amp; <span className="gradient-text">Fee Structure</span></h2><p>Transparent pricing with scholarship options.</p><div className="divider"/></div>
+      <div style={{overflowX:'auto'}}><table className="course-table"><thead><tr><th>Course</th><th>Annual Fee</th><th>Total Seats</th><th>Eligibility</th><th></th></tr></thead><tbody>{COURSES.map((c,i)=><tr key={i}><td>{c.name}</td><td><span className="fee-badge">{c.fee}</span></td><td><span className="seats-badge">{c.seats}</span></td><td style={{color:'#64748b',fontSize:13}}>{c.cut}</td><td><button className="btn btn-primary" style={{padding:'7px 16px',fontSize:12}} onClick={()=>go('/admissions')}>Apply →</button></td></tr>)}</tbody></table></div>
+    </div></section>
+    <section className="section" style={{background:'#fff'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">📝 Apply Online</div><h2>Start Your <span className="gradient-text">Application</span></h2><div className="divider"/></div>
+      <div className="adm-form-wrap">
+        <div className="adm-form">
+          {submitted?(<div className="success-box"><div className="s-icon">🎉</div><h3>Application Received!</h3><p>Our admissions team will contact you within 24 hours.</p><button className="btn btn-primary" style={{marginTop:20}} onClick={()=>setSubmitted(false)}>Submit Another</button></div>):(<>
+            <h3>Enquiry Form</h3><p className="adm-form-desc">Fill in your details and we'll get back to you shortly.</p>
+            <div className="form-row"><div className="form-group"><label>Full Name *</label><input name="name" placeholder="Your full name" value={form.name} onChange={ch}/></div><div className="form-group"><label>Email Address *</label><input name="email" type="email" placeholder="your@email.com" value={form.email} onChange={ch}/></div></div>
+            <div className="form-row"><div className="form-group"><label>Phone Number *</label><input name="phone" placeholder="+91 98765 43210" value={form.phone} onChange={ch}/></div><div className="form-group"><label>Course Interested In</label><select name="course" value={form.course} onChange={ch}><option value="">Select a course</option>{COURSES.map(c=><option key={c.name}>{c.name}</option>)}</select></div></div>
+            <div className="form-group"><label>Message / Questions</label><textarea name="message" placeholder="Any specific questions…" value={form.message} onChange={ch}/></div>
+            <button className="submit-btn" onClick={()=>setSubmitted(true)}>Submit Enquiry →</button>
+          </>)}
+        </div>
+        <div className="adm-info">{[{icon:'📄',title:'Documents Required',items:['Class 10 & 12 mark sheets','Transfer Certificate','Character Certificate','JEE / CET Scorecard','Passport-size photographs (4)','Aadhaar Card copy']},{icon:'🎓',title:'Scholarships Available',items:['Merit Scholarship: 50% fee waiver for top 10 rankers','SC/ST/OBC fee concession as per norms','Sports & Cultural Excellence awards','Need-based financial aid available']},{icon:'📞',title:'Helpline',items:['Call: +91 98765 43210','Email: gceeprincipal@gmail.com','Office Hours: 9 AM – 5 PM (Mon–Sat)','WhatsApp enquiries welcome']}].map((card,i)=><div key={i} className="info-card"><h4><span style={{fontSize:18}}>{card.icon}</span>{card.title}</h4><ul>{card.items.map((item,j)=><li key={j}>{item}</li>)}</ul></div>)}</div>
+      </div>
+    </div></section>
+  </>);
+}
+
+function Facilities({navigate}){
+  const [active,setActive]=useState('All');
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  const filtered=active==='All'?FAC_DATA:FAC_DATA.filter(f=>f.tag===active);
+  return(<>
+    <div className="fac-hero"><div className="inner fade-up">
+      <div className="breadcrumb"><span onClick={()=>go('/')}>Home</span> › Facilities</div>
+      <h1>World-Class <span style={{color:'#f97316'}}>Campus Facilities</span></h1>
+      <p>Over 2 lakh sq ft of purpose-built spaces — from cutting-edge labs to comfortable residences.</p>
+    </div></div>
+    <section className="section" style={{background:'#fff'}}><div className="container">
+      <div className="campus-stats stagger">{[['🏗️','50 Acres','Campus Area'],['🔬','45+','Labs & Centres'],['🏃','12+','Sports Facilities'],['🏠','2,500','Hostel Beds']].map(([icon,val,lbl],i)=><div key={i} className="cs-card fade-up"><div className="cs-icon">{icon}</div><div className="cs-val">{val}</div><div className="cs-lbl">{lbl}</div></div>)}</div>
+    </div></section>
+    <section className="section" style={{background:'#f8fafc'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">🏢 Infrastructure</div><h2>All <span className="gradient-text">Facilities</span></h2><p>Filter by category to find what you're looking for.</p><div className="divider"/></div>
+      <div className="filter-strip">{FAC_TAGS.map(tag=><button key={tag} className={`filter-btn ${active===tag?'fb-active':''}`} onClick={()=>setActive(tag)}>{tag}</button>)}</div>
+      <div className="fac-grid stagger">{filtered.map((f,i)=><div key={i} className="fac-card fade-up"><div className="fac-img-wrap"><img src={f.img} alt={f.title}/><div className="fac-img-overlay"/><span className="fac-tag-badge">{f.tag}</span></div><div className="fac-body"><div className="fac-title-row"><span>{f.icon}</span><h3>{f.title}</h3></div><p>{f.desc}</p><div className="fac-meta"><span className="fac-meta-item">📐 {f.area}</span><span className="fac-meta-item">🕐 {f.open}</span></div></div></div>)}</div>
+    </div></section>
+  </>);
+}
+
+function Contact({navigate}){
+  const [form,setForm]=useState({name:'',email:'',phone:'',subject:'',message:''});
+  const [submitted,setSubmitted]=useState(false);
+  const go=p=>{navigate(p);window.scrollTo(0,0);};
+  const ch=e=>setForm({...form,[e.target.name]:e.target.value});
+  return(<>
+    <div className="con-hero"><div className="inner fade-up">
+      <div className="breadcrumb"><span onClick={()=>go('/')}>Home</span> › Contact</div>
+      <h1>Get in <span style={{color:'#f97316'}}>Touch</span></h1>
+      <p>Have questions about admissions, courses, or campus life? We're here to help.</p>
+    </div></div>
+    <section className="section" style={{background:'#f8fafc'}}><div className="container"><div className="contact-grid">
+      <div className="contact-info">
+        {[{icon:'📍',title:'Campus Address',lines:['42, Knowledge Park, Tech City – 600001','Tamil Nadu, India']},{icon:'📞',title:'Phone Numbers',lines:['+91 9280091827 (Admissions)','+91 0424-2533579 (Help Desk)']},{icon:'✉️',title:'Email Addresses',lines:['admissions@apex.edu','gceeprincipal@gmail.com']},{icon:'🕐',title:'Office Hours',lines:['Monday – Saturday: 9:00 AM – 5:00 PM','Sunday & Holidays: Closed']}].map((c,i)=><div key={i} className="ci-card fade-up"><div className="ci-icon">{c.icon}</div><div className="ci-text"><h4>{c.title}</h4>{c.lines.map((l,j)=><p key={j}>{l}</p>)}</div></div>)}
+        <div className="map-embed"><span style={{fontSize:40}}>🗺️</span><p>42, Knowledge Park, Tech City</p><p style={{fontSize:12,color:'#94a3b8'}}>Interactive map available on-site</p></div>
+      </div>
+      <div className="con-form-card fade-up">
+        {submitted?(<div className="success-box"><div className="s-icon">✅</div><h3>Message Sent!</h3><p>Thank you for reaching out. We'll get back to you within 24 hours.</p><button className="btn btn-primary" style={{marginTop:20}} onClick={()=>setSubmitted(false)}>Send Another</button></div>):(<>
+          <h3>Send Us a Message</h3><p className="con-form-desc">Fill in the form and we'll get back to you shortly.</p>
+          <div className="form-row"><div className="form-group"><label>Full Name *</label><input name="name" placeholder="Your full name" value={form.name} onChange={ch}/></div><div className="form-group"><label>Email Address *</label><input name="email" type="email" placeholder="your@email.com" value={form.email} onChange={ch}/></div></div>
+          <div className="form-row"><div className="form-group"><label>Phone Number</label><input name="phone" placeholder="+91 98765 43210" value={form.phone} onChange={ch}/></div><div className="form-group"><label>Subject</label><select name="subject" value={form.subject} onChange={ch}><option value="">Select subject</option>{['Admissions Enquiry','Course Information','Fee Structure','Hostel & Facilities','Placement','Research Collaboration','General Enquiry'].map(s=><option key={s}>{s}</option>)}</select></div></div>
+          <div className="form-group"><label>Message *</label><textarea name="message" placeholder="Write your message here…" value={form.message} onChange={ch}/></div>
+          <button className="submit-btn" onClick={()=>setSubmitted(true)}>Send Message →</button>
+        </>)}
+      </div>
+    </div></div></section>
+    <section className="section" style={{background:'#fff'}}><div className="container">
+      <div className="section-header"><div className="eyebrow">📋 Departments</div><h2>Department <span className="gradient-text">Contacts</span></h2><p>Reach the right department directly.</p><div className="divider"/></div>
+      <div className="dept-contacts stagger">{[{dept:'Principal Office',email:'gceeprincipal@gmail.com',phone:'+91 9280091825'},{dept:'Help Desk',email:'gceeprincipal@gmail.com',phone:'+91 9280091826'},{dept:'Admissions',email:'gceeprincipal@gmail.com',phone:'+91 9280091827'},{dept:'Accounts Office',email:'gceeprincipal@gmail.com',phone:'+91 9280091828'},{dept:'Exam Cell',email:'gceeprincipal@gmail.com',phone:'+91 9280091829'},{dept:'Placement Cell',email:'gceeprincipal@gmail.com',phone:'+91 9280091830'}].map((d,i)=><div key={i} className="dc-card fade-up"><h4>{d.dept}</h4><p>📞 {d.phone}</p><a href={"mailto:"+d.email}>✉️ {d.email}</a></div>)}</div>
+    </div></section>
+  </>);
+}
+
+function NotFound({navigate}){
+  return(<div style={{minHeight:'70vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',textAlign:'center',padding:'40px 20px'}}>
+    <div style={{fontSize:80,marginBottom:16}}>🔍</div>
+    <h2 style={{fontFamily:'Sora,sans-serif',fontSize:36,fontWeight:900,color:'#0f172a',marginBottom:10}}>Page Not Found</h2>
+    <p style={{color:'#64748b',fontSize:16,marginBottom:28}}>The page you're looking for doesn't exist.</p>
+    <button className="btn btn-primary" onClick={()=>navigate('/')}>← Back to Home</button>
+  </div>);
+}
+
+const ROUTES={'/':{C:Home},'/about':{C:About},'/departments':{C:Departments},'/admissions':{C:Admissions},'/facilities':{C:Facilities},'/contact':{C:Contact}};
+
+function App(){
+  const [currentPage,setCurrentPage]=useState('/');
+  useEffect(()=>{
+    const read=()=>{const h=window.location.hash.replace('#','')||'/';setCurrentPage(h);};
+    read();window.addEventListener('hashchange',read);return()=>window.removeEventListener('hashchange',read);
+  },[]);
+  const navigate=p=>{window.location.hash=p;setCurrentPage(p);};
+  const Route=ROUTES[currentPage]||{C:NotFound};
+  return(<div style={{minHeight:'100vh',display:'flex',flexDirection:'column'}}>
+    <Navbar currentPage={currentPage} navigate={navigate}/>
+    <main style={{flex:1,paddingTop:68}} key={currentPage} className="page-enter"><Route.C navigate={navigate}/></main>
+    <Footer navigate={navigate}/>
+  </div>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
